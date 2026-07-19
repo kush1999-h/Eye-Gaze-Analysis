@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eye Gaze UX Analyzer</title>
+    <link rel="stylesheet" href="panel.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Eye Gaze UX Analyzer</h1>
+        <p id="statusText">Disconnected</p>
+      </header>
+
+      <section class="group">
+        <h2>Setup</h2>
+        <div class="controls">
+          <button id="connectBtn">Connect Native Host</button>
+          <button id="runtimeBtn">Check Runtime</button>
+          <button id="calibrationBtn">Open Calibration</button>
+          <button id="testerBtn">Open Tester</button>
+          <button id="calibrationInfoBtn">Refresh Calibration Info</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Recording</h2>
+        <div class="controls">
+          <button id="startBtn">Start Recording</button>
+          <button id="stopBtn">Stop Recording</button>
+          <button id="analyzeBtn">Analyze Current Tab</button>
+          <button id="disconnectBtn">Disconnect</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Browser Mapping</h2>
+        <div class="controls">
+          <button id="mappingBtn">Calibrate Page Mapping</button>
+          <button id="mappingValidateBtn">Validate Mapping</button>
+          <button id="mappingRefreshBtn">Refresh Mapping Status</button>
+          <button id="mappingResetBtn">Reset Mapping Offset</button>
+        </div>
+        <div class="mapping">
+          <div><span>Mapping</span><strong id="mappingStatus">unknown</strong></div>
+          <div><span>Offset</span><strong id="mappingOffset">0, 0</strong></div>
+          <div><span>DPR</span><strong id="mappingDpr">unknown</strong></div>
+          <div><span>Viewport</span><strong id="mappingViewport">unknown</strong></div>
+          <div><span>Validation</span><strong id="mappingValidationStatus">unknown</strong></div>
+        </div>
+      </section>
+
+      <section class="toggles">
+        <label><input type="checkbox" data-overlay="gazePoint" checked> Gaze point</label>
+        <label><input type="checkbox" data-overlay="heatmap"> Heatmap</label>
+        <label><input type="checkbox" data-overlay="scanPath"> Scan path</label>
+        <label><input type="checkbox" data-overlay="aoiBoxes" checked> AOI boxes</label>
+      </section>
+
+      <section class="goal">
+        <label for="goalAoiSelect">Goal AOI/CTA</label>
+        <select id="goalAoiSelect">
+          <option value="">No goal selected</option>
+        </select>
+      </section>
+
+      <section class="stats">
+        <div><span>Host</span><strong id="hostStatus">disconnected</strong></div>
+        <div><span>Camera</span><strong id="cameraStatus">off</strong></div>
+        <div><span>Model</span><strong id="modelStatus">unknown</strong></div>
+        <div><span>Recording</span><strong id="recordingStatus">false</strong></div>
+        <div><span>Samples</span><strong id="sampleCount">0</strong></div>
+        <div><span>AOIs</span><strong id="aoiCount">0</strong></div>
+        <div><span>Face</span><strong id="faceStatus">unknown</strong></div>
+        <div><span>Quality</span><strong id="qualityStatus">unknown</strong></div>
+        <div><span>Calibration</span><strong id="calibrationStatus">unknown</strong></div>
+      </section>
+
+      <section class="debug">
+        <h2>Live Debug</h2>
+        <div><span>Stream</span><strong id="debugStream">idle</strong></div>
+        <div><span>Native samples</span><strong id="debugNativeSamples">0</strong></div>
+        <div><span>Content samples</span><strong id="debugContentSamples">0</strong></div>
+        <div><span>Native age</span><strong id="debugNativeAge">unknown</strong></div>
+        <div><span>Content age</span><strong id="debugContentAge">unknown</strong></div>
+        <div><span>Screen x/y</span><strong id="debugScreenPoint">unknown</strong></div>
+        <div><span>Viewport x/y</span><strong id="debugViewportPoint">unknown</strong></div>
+        <div><span>Document x/y</span><strong id="debugDocumentPoint">unknown</strong></div>
+        <div><span>In viewport</span><strong id="debugInViewport">unknown</strong></div>
+        <div><span>AOI hit</span><strong id="debugAoiHit">none</strong></div>
+        <div><span>Forward fails</span><strong id="debugForwardFails">0</strong></div>
+        <div><span>Routing error</span><strong id="debugRoutingError">none</strong></div>
+        <div><span>Native error</span><strong id="debugNativeError">none</strong></div>
+      </section>
+
+      <section class="exports">
+        <button id="exportJsonBtn">Export Full JSON</button>
+        <button id="exportSummaryBtn">Export Summary JSON</button>
+        <button id="exportCsvBtn">Export Samples CSV</button>
+        <button id="exportFixationsCsvBtn">Export Fixations CSV</button>
+        <button id="deleteDataBtn">Delete Local Session Data</button>
+      </section>
+
+      <section>
+        <h2>Metrics</h2>
+        <pre id="metricsOutput">{}</pre>
+      </section>
+    </main>
+    <script src="panel.js"></script>
+  </body>
+</html>

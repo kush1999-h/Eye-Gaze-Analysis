@@ -1,0 +1,10 @@
+opencv-python
+mediapipe==0.10.14
+numpy
+pygame
+pyautogui==0.9.53
+pillow
+pandas
+scikit-learn
+tensorflow==2.15.1
+tf-keras==2.15.1

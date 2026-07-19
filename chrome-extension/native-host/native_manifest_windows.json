@@ -1,0 +1,9 @@
+{
+  "name": "com.eye_gaze_ux_analyzer.host",
+  "description": "Local Python host for Eye Gaze UX Analyzer",
+  "path": "REPLACE_WITH_ABSOLUTE_PATH_TO_START_HOST_WINDOWS_CMD",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://REPLACE_WITH_UNPACKED_EXTENSION_ID/"
+  ]
+}

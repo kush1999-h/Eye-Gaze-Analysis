@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+chrome-extension/native-host/native_manifest_windows.local.json
+
+data/local_user/gaze_session_*.csv
+

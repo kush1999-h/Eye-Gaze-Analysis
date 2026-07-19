@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Eye Gaze UX Analyzer",
+  "description": "Local-first eye gaze UX analysis for websites and webapps using a Python native host.",
+  "version": "0.2.0",
+  "permissions": [
+    "activeTab",
+    "nativeMessaging",
+    "scripting",
+    "sidePanel",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+  "action": {
+    "default_title": "Eye Gaze UX Analyzer",
+    "default_popup": "ui/panel.html"
+  },
+  "side_panel": {
+    "default_path": "ui/panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "libs/fixation-detector.js",
+        "libs/metrics-engine.js",
+        "content/coordinate-mapper.js",
+        "content/aoi-detector.js",
+        "content/aoi-snapshot-manager.js",
+        "content/aoi-matcher.js",
+        "content/viewport-exposure-tracker.js",
+        "content/overlay.js",
+        "content/analyzer.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
